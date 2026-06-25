@@ -1,0 +1,20 @@
+package com.enterprise.auth.auth_server.config;
+
+public class TenantContext {
+
+    private static final ThreadLocal<Long> TENANT = new ThreadLocal<>();
+
+    public static void setTenantId(Long tenantId) {
+        TENANT.set(tenantId);
+    }
+
+    public static Long getTenantId() {
+        return TENANT.get();
+    }
+
+    public static void clear() {
+        TENANT.remove();
+    }
+
+
+}
